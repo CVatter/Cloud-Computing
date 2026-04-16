@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="max-w-4xl mx-auto">
+
+    <!-- HEADER -->
+    <div class="text-center mb-8">
+        <h1 class="text-3xl font-bold">Find Live Music in Atlanta 🎶</h1>
+        <p class="text-gray-500 mt-2">
+            Browse genres and discover events with artist + Spotify previews
+        </p>
+    </div>
+
+    <!-- GENRE GRID -->
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+
+        {% for genre in genres %}
+        <a href="{{ url_for('results', genre=genre) }}"
+           class="block p-4 text-center rounded-lg border bg-white hover:bg-gray-50 hover:shadow transition">
+
+            <div class="text-lg font-semibold">
+                {{ genre }}
+            </div>
+
+            <div class="text-sm text-gray-500 mt-1">
+                Explore {{ genre }} events
+            </div>
+
+        </a>
+        {% endfor %}
+
+    </div>
+
+    <!-- INFO SECTION -->
+    <div class="mt-10 text-center text-sm text-gray-500">
+        Powered by Ticketmaster + Spotify integration
+    </div>
+
+</div>
+
+{% endblock %}
